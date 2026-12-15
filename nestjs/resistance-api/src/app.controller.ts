@@ -1,4 +1,4 @@
-import { Controller, Get } from '@nestjs/common';
+import { Body, Controller, Get, Param, Post, Put, Query, Patch, Delete } from '@nestjs/common';
 import { AppService } from './app.service';
 
 @Controller()
@@ -14,4 +14,39 @@ export class AppController {
   getHealth(): any {
     return this.appService.getHealth();
   }
+  @Post('registro/alumnos')
+  createRegistroAlumnos():any{
+    return this.appService.createRegistroAlumnos()}
+
+  @Get('usuario/:id')
+  getUsuarioByid(@Param('id') id: string):any{
+    return this.appService.getUsuarioByid(id);
+  }
+
+  @Get('ordenes')
+  getOrdenes(@Query('estado') estado: string, @Query('pagado') pagado: string): any{
+    return this.appService.getOrdenes(estado, pagado);
+  }
+
+  @Post('crear/perfil')
+  crearPerfil(@Body() body:{nombre: string, apellido: string, edad: number}): any {
+    return this.appService.crearPerfil(body)
+  }
+  
+  @Put('modificar/perfil/:id')
+  modificarPerfil(@Param('id') id: string, @Body() body:{nombre: string, apellido: string, edad: number}): any{
+    return this.appService.modificarPerfil(id, body)
+  }
+
+  @Patch('modificar-edad/perfil/:id')
+  modificarEdadPerfil(
+    @Param('id') id: string,
+    @Body() body:{edad:number}): any {
+    return this.appService.modificarEdadPerfil(body, id);
+  }
+
+  @Delete('borrar/perfil/:id')
+  borrarPerfil(@Param('id') id : string): any {
+      return this.appService.borrarPerfil(id)
+    }
 }
